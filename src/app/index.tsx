@@ -6,6 +6,7 @@ import Home from "@/components/home";
 import BrandScreen from "@/components/intro/brand-screen";
 import ConnectScreen from "@/components/intro/connect-screen";
 import HackingScreen from "@/components/intro/hacking-screen";
+import { listenForGameReset } from "@/lib/reset-listener";
 import { preloadImages } from "@/utils/preload-images";
 
 type Phase = "connect" | "hack" | "brand" | "home";
@@ -14,6 +15,8 @@ type Corner = "topLeft" | "topRight" | "bottomLeft" | "bottomRight";
 const DOUBLE_TAP_DELAY = 350;
 const RESET_SEQUENCE_DELAY = 4000;
 const CORNER_SIZE = 70;
+const GAME_SERVER_URL =
+  process.env.EXPO_PUBLIC_GAME_SERVER_URL ?? "http://ecap-server.local:3001";
 
 export default function App() {
   const [phase, setPhase] = useState<Phase>("connect");
@@ -68,6 +71,17 @@ export default function App() {
 
     setPhase("connect");
   }, []);
+
+  // Le reset du Game Master s'ajoute au reset manuel par les coins.
+  useEffect(
+    () =>
+      listenForGameReset({
+        url: GAME_SERVER_URL,
+        app: "lights-out",
+        onReset: resetApp,
+      }),
+    [resetApp],
+  );
 
   const handleCornerTap = useCallback(
     (corner: Corner) => {

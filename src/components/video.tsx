@@ -2,10 +2,17 @@ import { useVideoPlayer, VideoView } from "expo-video";
 import { Camera, X } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Modal, Pressable, StyleSheet, View } from "react-native";
+import {
+  Modal,
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from "react-native";
 import Button from "./button";
 
-const Video = () => {
+const Video = ({ buttonStyle }: { buttonStyle?: StyleProp<ViewStyle> }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const { t } = useTranslation();
 
@@ -51,6 +58,7 @@ const Video = () => {
         onPress={() => setModalOpen(true)}
         mainText={t("camera")}
         icon={<Camera color="#fff" />}
+        style={buttonStyle}
       />
     </>
   );

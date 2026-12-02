@@ -13,7 +13,7 @@ export const CELLS = [
     position_nb: 2,
     item: "blinder",
     position: "room",
-    image: "blinder",
+    image: "blinder_bold", // ESSAI, d’origine : "blinder"
   },
   {
     x: 2,
@@ -21,7 +21,7 @@ export const CELLS = [
     position_nb: 0,
     item: "blinder",
     position: "living",
-    image: "blinder",
+    image: "blinder_fond", // ESSAI, d’origine : "blinder"
   },
   {
     x: 3,

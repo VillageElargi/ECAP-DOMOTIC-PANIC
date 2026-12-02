@@ -4,10 +4,11 @@ import CellIcon from "./cell-icon";
 type CellProps = {
   isOn: boolean;
   pos: { x: number; y: number };
+  size: number;
   onPress: () => void;
 };
 
-export default function Cell({ isOn, pos, onPress }: CellProps) {
+export default function Cell({ isOn, pos, size, onPress }: CellProps) {
   return (
     <Pressable
       onPress={onPress}
@@ -18,11 +19,12 @@ export default function Cell({ isOn, pos, onPress }: CellProps) {
       accessibilityState={{ selected: isOn }}
       style={({ pressed }) => [
         styles.cell,
+        { width: size, height: size },
         isOn && styles.cellOn,
         pressed && styles.pressed,
       ]}
     >
-      <CellIcon pos={pos} isOn={isOn} />
+      <CellIcon pos={pos} isOn={isOn} size={size} />
 
       <View
         pointerEvents="none"
@@ -34,11 +36,6 @@ export default function Cell({ isOn, pos, onPress }: CellProps) {
 
 const styles = StyleSheet.create({
   cell: {
-    flex: 1,
-    minWidth: 0,
-    minHeight: 0,
-    height: "100%",
-    margin: 2,
     borderRadius: 10,
     position: "relative",
     overflow: "hidden",

@@ -3,6 +3,8 @@ import { StyleSheet, Text, View } from "react-native";
 
 type Props = {
   code: string;
+  solved?: boolean;
+  fontSize?: number;
 };
 
 const CHARACTERS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -10,7 +12,11 @@ const SPIN_SPEED = 45;
 const STOP_DELAY = 100;
 const SPIN_DURATION = 650;
 
-export default function AnimatedCode({ code }: Props) {
+export default function AnimatedCode({
+  code,
+  solved = false,
+  fontSize = 16,
+}: Props) {
   const [displayCode, setDisplayCode] = useState(code);
   const previousCode = useRef(code);
 
@@ -68,8 +74,20 @@ export default function AnimatedCode({ code }: Props) {
   return (
     <View style={styles.container}>
       {displayCode.split("").map((char, index) => (
-        <View key={index} style={styles.characterContainer}>
-          <Text style={styles.character}>{char}</Text>
+        <View
+          key={index}
+          // Largeur fixe : un W et un I prennent la même place, le code ne fait pas bouger l'en-tête.
+          style={[styles.characterContainer, { width: Math.ceil(fontSize * 0.95) }]}
+        >
+          <Text
+            style={[
+              styles.character,
+              { fontSize },
+              solved && styles.characterSolved,
+            ]}
+          >
+            {char}
+          </Text>
         </View>
       ))}
     </View>
@@ -84,7 +102,6 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   characterContainer: {
-    minWidth: 13,
     alignItems: "center",
   },
   character: {
@@ -93,5 +110,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontVariant: ["tabular-nums"],
     textTransform: "uppercase",
+  },
+  characterSolved: {
+    color: "#4ADE80",
   },
 });

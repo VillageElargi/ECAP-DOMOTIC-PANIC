@@ -1,5 +1,12 @@
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Pressable,
+  type StyleProp,
+  StyleSheet,
+  Text,
+  View,
+  type ViewStyle,
+} from "react-native";
 
 interface ButtonProps {
   mainText: string;
@@ -7,6 +14,7 @@ interface ButtonProps {
   active?: boolean;
   icon?: React.ReactNode;
   secondText?: string;
+  style?: StyleProp<ViewStyle>;
   onPress: () => void;
 }
 
@@ -16,6 +24,7 @@ const Button = ({
   active = false,
   icon,
   secondText,
+  style,
   onPress,
 }: ButtonProps) => {
   return (
@@ -25,6 +34,7 @@ const Button = ({
         styles.button,
         disabled && styles.disabled,
         active && styles.active,
+        style,
       ]}
       disabled={disabled}
     >

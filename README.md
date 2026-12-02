@@ -72,6 +72,8 @@ From the Expo interactive terminal, select your target platform:
 ## ⚙️ Room Maintenance & Game Master Info
 
 - **Resetting the game:** If players get stuck or to reset the room between sessions, the app can be reloaded by double tapping each screen corner.
+- **Animated icons:** `scripts/gif-to-sprite.js` turns a GIF into a sprite sheet listed in `ITEMS_SPRITES`. The on state is the first frame and the off state the last one; the icon plays forward or backward between them.
+- **Reset from the Game Master:** Resetting the game in `gm-interface` also resets this app, through the game server (`EXPO_PUBLIC_GAME_SERVER_URL`, by default `http://ecap-server.local:3001`). A tablet that was offline resets as soon as it reconnects. Without a server, the app works normally and the manual reset remains available.
 - **Kiosk Mode Recommendation:** For live escape room deployments, it is highly recommended to lock the tablet using **Single App Mode** (iOS Guided Access / Android Screen Pinning) so players cannot close or exit the interface.
 
 ---
