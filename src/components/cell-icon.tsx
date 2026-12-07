@@ -15,21 +15,25 @@ interface CellIconProps {
 const IMAGE_RATIO = 0.7;
 const FONT_RATIO = 0.105;
 
+// Objets dont l'état allumé (le but) se montre fermé : les stores.
+const INVERTED_ITEMS = new Set(["blinder", "velux_blinder"]);
+
 const CellIcon = ({ pos, isOn, size }: CellIconProps) => {
   const cellData = CELLS.find((cell) => cell.x === pos.x && cell.y === pos.y);
   const { t } = useTranslation();
 
   if (!cellData) return null;
 
+  const shownOn = INVERTED_ITEMS.has(cellData.item) ? !isOn : isOn;
   const sprite = ITEMS_SPRITES[cellData.image];
-  const img = ITEMS_IMAGES[`${cellData.image}_${isOn ? "on" : "off"}`];
+  const img = ITEMS_IMAGES[`${cellData.image}_${shownOn ? "on" : "off"}`];
   const imageSize = Math.floor(size * IMAGE_RATIO);
   const fontSize = Math.max(10, Math.round(size * FONT_RATIO));
 
   return (
     <View pointerEvents="none" style={styles.container}>
       {sprite ? (
-        <ItemSprite sprite={sprite} isOn={isOn} size={imageSize} />
+        <ItemSprite sprite={sprite} isOn={shownOn} size={imageSize} />
       ) : (
         <Image
           source={img}
