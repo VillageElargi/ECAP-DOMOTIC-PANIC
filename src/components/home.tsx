@@ -32,9 +32,11 @@ import {
   useWindowDimensions,
 } from "react-native";
 import LanguageSwitch from "./language-switch";
+import TorchButton from "./light";
 
 const SIZE = 4;
-const SYNCCODE = "DE7H";
+// Code de synchronisation du cas 1 (Storydraft V1.3), attendu par le serveur : ECAP-SERVER/src/scenario.js.
+const SYNCCODE = "RSV2";
 const TARGET = createTarget(SIZE);
 const BOARD_PANEL_PADDING = 14;
 const BOARD_CONTENT_PADDING = 4;
@@ -226,6 +228,10 @@ export default function Home() {
               </View>
 
               <View style={styles.commandRow}>
+                <TorchButton buttonStyle={styles.commandButton} />
+              </View>
+
+              <View style={styles.commandRow}>
                 <Video buttonStyle={styles.commandButton} />
               </View>
 
@@ -264,7 +270,6 @@ export default function Home() {
           <Text style={styles.bottomBrand}>
             NEXORA <Text style={styles.bottomMuted}>/ HOME OS 04.2</Text>
           </Text>
-
 
           <Text style={styles.bottomVersion}>V.04.2.19</Text>
         </View>

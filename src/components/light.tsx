@@ -1,39 +1,41 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { Lightbulb } from "lucide-react-native";
-import { useEffect, useState } from "react"; // 1. On importe useEffect
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  ActivityIndicator,
   Modal,
+  type StyleProp,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
+  type ViewStyle,
 } from "react-native";
 import Button from "./button";
 
-export default function TorchButton() {
+// La torche passe par la caméra arrière : un aperçu minuscule et invisible reste ouvert,
+// et la torche ne s'allume qu'une fois la caméra prête.
+export default function TorchButton({
+  buttonStyle,
+}: {
+  buttonStyle?: StyleProp<ViewStyle>;
+}) {
   const [permission, requestPermission] = useCameraPermissions();
   const [isTorchOn, setIsTorchOn] = useState(false);
+  const [cameraReady, setCameraReady] = useState(false);
   const { t } = useTranslation();
 
   useEffect(() => {
     if (permission && !permission.granted && permission.canAskAgain) {
       requestPermission();
     }
-  }, [permission]);
+  }, [permission, requestPermission]);
 
-  if (!permission) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color="#007AFF" />
-      </View>
-    );
-  }
+  const granted = permission?.granted === true;
 
   return (
-    <>
-      <Modal transparent visible={!permission.granted}>
+    <View style={styles.wrapper}>
+      <Modal transparent visible={permission !== null && !granted}>
         <View style={styles.container}>
           <View style={styles.center}>
             <Text style={styles.permissionText}>{t("torch_access")}</Text>
@@ -46,26 +48,37 @@ export default function TorchButton() {
           </View>
         </View>
       </Modal>
-      {permission.granted && (
+
+      {/* Dans l'écran : Android ne démarre pas une caméra placée hors de la fenêtre. */}
+      {granted && (
         <CameraView
           style={styles.hiddenCamera}
-          enableTorch={isTorchOn}
           facing="back"
-          active={true}
+          enableTorch={cameraReady && isTorchOn}
+          onCameraReady={() => setCameraReady(true)}
+          pointerEvents="none"
         />
       )}
+
       <Button
-        disabled={!permission.granted}
+        disabled={!granted}
         mainText={t("light")}
-        onPress={() => setIsTorchOn(!isTorchOn)}
-        icon={<Lightbulb color="#fff" />}
+        onPress={() => setIsTorchOn((on) => !on)}
+        icon={<Lightbulb color="#7DD3FC" size={21} />}
         active={isTorchOn}
+        style={[styles.button, buttonStyle]}
       />
-    </>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  wrapper: {
+    flex: 1,
+  },
+  button: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     justifyContent: "center",
@@ -84,35 +97,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  button: {
-    width: 110,
-    height: 110,
-    borderRadius: 55,
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 5,
-    elevation: 6,
-  },
-  buttonOff: {
-    backgroundColor: "#1c1c1e",
-    borderWidth: 1,
-    borderColor: "#3a3a3c",
-  },
-  buttonOn: {
-    backgroundColor: "#ffd43b",
-    shadowColor: "#ffd43b",
-    shadowRadius: 15,
-    shadowOpacity: 0.6,
-  },
-  statusText: {
-    marginTop: 15,
-    fontSize: 16,
-    fontWeight: "600",
-    letterSpacing: 0.5,
-  },
   permissionText: {
     textAlign: "center",
     color: "#8e8e93",
@@ -127,11 +111,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   permissionButtonText: { color: "#fff", fontWeight: "600", fontSize: 16 },
+  // Un pixel, derrière le bouton : invisible mais bien dans la fenêtre.
   hiddenCamera: {
-    width: 16,
-    height: 16,
     position: "absolute",
-    right: -100,
-    top: -100,
+    left: 0,
+    top: 0,
+    width: 1,
+    height: 1,
+    opacity: 0.01,
   },
 });
